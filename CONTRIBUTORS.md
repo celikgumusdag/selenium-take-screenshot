@@ -1,7 +1,7 @@
 # Contributors
 
-- [Çelik Gümüşdağ](https://github.com/celikgumusdag) — creator and maintainer.
+Thanks to everyone who helps improve this project.
 
-## Contributing
+- [celikgumusdag](https://github.com/celikgumusdag) — project author and maintainer
 
-Open an issue to discuss a change, then submit a pull request. Run `mvn clean verify` before submitting.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

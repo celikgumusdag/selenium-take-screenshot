@@ -14,6 +14,12 @@ public final class ScreenshotCli {
     private ScreenshotCli() {}
 
     public static void main(String[] args) throws IOException {
+        var request = parse(args);
+        capture(request);
+        System.out.println("Screenshot saved to " + request.output());
+    }
+
+    static Request parse(String[] args) {
         if (args.length > 2) {
             throw new IllegalArgumentException("Usage: [url] [output.png]");
         }
@@ -23,17 +29,22 @@ public final class ScreenshotCli {
             throw new IllegalArgumentException("Expected an absolute HTTP(S) URL");
         }
         Path output = Path.of(args.length > 1 ? args[1] : "tmp/screenshot.png").toAbsolutePath();
+        return new Request(url, output);
+    }
+
+    static void capture(Request request) throws IOException {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new", "--window-size=1920,1080");
         WebDriver driver = new ChromeDriver(options);
         try {
-            driver.get(url.toString());
+            driver.get(request.url().toString());
             byte[] image = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-            Files.createDirectories(output.getParent());
-            Files.write(output, image);
-            System.out.println("Screenshot saved to " + output);
+            Files.createDirectories(request.output().getParent());
+            Files.write(request.output(), image);
         } finally {
             driver.quit();
         }
     }
+
+    record Request(URI url, Path output) {}
 }

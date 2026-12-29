@@ -1,41 +1,42 @@
 # Contributing
 
-Contributions are welcome! Open an issue to discuss substantial changes before starting work.
+Thanks for considering a contribution!
 
-## Requirements
+## Development environment
 
-- JDK 27
-- Apache Maven 3.10.3
-- Chrome for the end-to-end capture (Selenium Manager resolves the driver)
+- JDK 27 or newer
+- Apache Maven 3.10.3 or newer
+- Google Chrome (needed for the end-to-end workflow; unit tests mock the browser)
 
-## Development
-
-1. Fork the repository and create a feature branch.
-2. Keep changes focused and follow the existing Java style.
-3. Add or update tests for every changed behavior.
-4. Run the quality gate:
+## Set up
 
 ```bash
+git clone https://github.com/celikgumusdag/selenium-take-screenshot.git
+cd selenium-take-screenshot
 mvn -B clean verify
 ```
 
-JaCoCo requires 100% line coverage for the production bundle. The report is at
-`target/site/jacoco/index.html`. This is a line-coverage gate, not a guarantee of
-branch coverage or correctness. Do not exclude code merely to pass the gate.
+## Workflow
 
-## End-to-end capture
+1. Open an issue before making a substantial change.
+2. Fork the repository and create a focused feature branch.
+3. Keep production code small and responsibilities separated.
+4. Add or update tests for behavior changes.
+5. Update README or other documentation when commands or behavior change.
+6. Run `mvn -B clean verify` before submitting a pull request.
 
-```bash
-mvn exec:java -Dexec.args="https://example.com screenshots/example.png"
-```
+## Quality expectations
 
-Unit tests mock Chrome; the GitHub Actions workflow also performs a real capture.
+- Keep the CLI, request model and browser automation responsibilities separate.
+- Always close WebDriver resources, including on failure.
+- Do not commit IDE metadata, build output, logs or local screenshots.
+- Preserve the 100% JaCoCo production line-coverage gate. Do not exclude code just to satisfy it.
+- Keep dependencies and GitHub Actions versions explicit and reviewed.
+
+The JaCoCo HTML report is available at `target/site/jacoco/index.html`.
 
 ## Pull requests
 
-- Explain the problem and the solution.
-- Include relevant tests and documentation updates.
-- Keep CI green and avoid committing generated screenshots or build output.
-- Use clear, focused commit messages.
+Use the pull request template. Explain the motivation, summarize the implementation and list the verification you performed. CI must pass before merge.
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).

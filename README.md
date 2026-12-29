@@ -1,87 +1,98 @@
-<div align="center">
+<p align="center">
+  <img src="icons/favicon.svg" alt="Screenshot camera logo" width="112">
+</p>
 
-# Selenium Take Screenshot
+<h1 align="center">Selenium Take Screenshot</h1>
 
-Capture web pages from the command line with Java and Selenium.
+<p align="center">
+  <a href="VERSIONS.md"><img src="docs/badges/version.svg" alt="Version"></a>
+  <a href="VERSIONS.md"><img src="docs/badges/version-notes.svg" alt="Version notes"></a>
+</p>
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue)
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Selenium](https://img.shields.io/badge/Selenium-4-green)
-![Maven](https://img.shields.io/badge/Maven-build-red)
+<p align="center">
+  Capture a web page from the command line with Java and Selenium.<br>
+  Run Chrome headless and save the viewport as a PNG.
+</p>
 
-</div>
+<p align="center">
+  <a href="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml"><img src="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml/badge.svg" alt="Test and capture status"></a>
+</p>
 
-## Overview
+<p align="center">
+  <a href="https://www.java.com"><img src="docs/badges/java.svg" alt="Java version"></a>
+  <a href="https://www.selenium.dev"><img src="docs/badges/selenium.svg" alt="Selenium version"></a>
+  <a href="https://maven.apache.org"><img src="docs/badges/maven.svg" alt="Maven version"></a>
+</p>
 
-A small, cross-platform screenshot utility powered by headless Chrome. Supply a URL and an output path to save a PNG without opening a browser window.
+## Screenshots
 
-## Features
+The [Test and capture workflow](https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml) produces an `example.com` viewport PNG as a downloadable **screenshot** artifact on a successful run. No captured image is checked into this repository yet.
 
-- Headless Chrome with Selenium Manager driver resolution
-- Configurable HTTP(S) URL and output path
-- Automatic output directory creation
-- Browser cleanup even when capture fails
-- TestNG validation tests
+## What it does
 
-## Requirements
+- Opens an HTTP or HTTPS URL in headless Chrome.
+- Saves a 1920 × 1080 viewport screenshot as a PNG.
+- Creates the output directory and closes Chrome after capture, including on failure.
+- Uses Selenium Manager to resolve the Chrome driver.
 
-- Java 17+
-- Maven 3.8+
-- Google Chrome installed
-- Internet access for the target page and initial driver resolution
+## Local development
 
-## Quick start
+Install Java 17+, Maven 3.8+ and Chrome. The first run may need internet access to resolve dependencies and the driver.
 
 ```bash
 git clone https://github.com/celikgumusdag/selenium-take-screenshot.git
 cd selenium-take-screenshot
-mvn test
+mvn clean test
 mvn exec:java
 ```
 
-The default capture is saved to `tmp/screenshot.png`.
+The default output is `tmp/screenshot.png` for `https://www.google.com/`.
 
-### Custom capture
+### Capture another page
 
 ```bash
 mvn exec:java -Dexec.args="https://example.com screenshots/example.png"
 ```
 
 | Argument | Default |
-| --- | --- |
+| :--- | :--- |
 | URL | `https://www.google.com/` |
-| Output path | `tmp/screenshot.png` |
+| Output | `tmp/screenshot.png` |
 
-The output is a viewport screenshot, not a full-page capture. Existing output files are overwritten.
+Existing files are overwritten. This captures the viewport, not the full scrollable page.
 
-## Project structure
+### Commands
+
+| Command | What it does |
+| :--- | :--- |
+| `mvn clean test` | Run argument validation tests without Chrome |
+| `mvn exec:java` | Capture the default page |
+| `mvn exec:java -Dexec.args="URL OUTPUT"` | Capture a custom page |
+
+## Architecture
+
+The CLI validates the URL, starts headless Chrome, writes the screenshot and closes the browser in a `finally` block. TestNG covers invalid arguments; CI also runs a real capture.
 
 ```text
 src/
-  main/java/com/celikgumusdag/screenshot/ScreenshotCli.java
-  test/java/ScreenshotCliTest.java
-pom.xml
+├── main/java/com/celikgumusdag/screenshot/ScreenshotCli.java
+└── test/java/ScreenshotCliTest.java
+docs/badges/     # README badges
+icons/           # Project logo
 ```
 
-## Development
+## Versions
 
-```bash
-mvn clean test
-```
-
-Unit tests validate CLI arguments without launching Chrome. Run the CLI separately to verify a real browser capture.
-
-## Technology
-
-- Java 17
-- Selenium WebDriver
-- TestNG
-- Apache Maven
+See [version notes](VERSIONS.md) and [contributors](CONTRIBUTORS.md).
 
 ## License
 
-See the repository's license information.
+[MIT License](LICENSE)
 
----
+## Support
 
-<div align="center">Made by <a href="https://github.com/celikgumusdag">Çelik Gümüşdağ</a></div>
+<p align="center">Enjoying the project? You can support its development.</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/celikgumusdag"><img src="docs/sponsor.svg" alt="Sponsor me" width="180"></a>
+</p>

@@ -4,4 +4,4 @@
 
 ## Contributing
 
-Open an issue to discuss a change, then submit a pull request. Run `mvn clean test` before submitting.
+Open an issue to discuss a change, then submit a pull request. Run `mvn clean verify` before submitting.

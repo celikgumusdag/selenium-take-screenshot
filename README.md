@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml"><img src="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml/badge.svg" alt="Test and capture status"></a>
+  <a href="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml"><img src="https://github.com/celikgumusdag/selenium-take-screenshot/actions/workflows/test.yml/badge.svg?style=flat-square" alt="Test and capture status"></a>
 </p>
 
 <p align="center">

@@ -4,18 +4,25 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.celikgumusdag</groupId>
     <artifactId>selenium-take-screenshot</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
+    <name>Selenium Take Screenshot</name>
+    <description>A small Java CLI for capturing web pages with headless Chrome and Selenium.</description>
+    <url>https://github.com/celikgumusdag/selenium-take-screenshot</url>
+    <licenses><license><name>MIT License</name><url>https://opensource.org/license/mit</url></license></licenses>
+    <scm><url>https://github.com/celikgumusdag/selenium-take-screenshot</url><connection>scm:git:git://github.com/celikgumusdag/selenium-take-screenshot.git</connection><developerConnection>scm:git:ssh://git@github.com/celikgumusdag/selenium-take-screenshot.git</developerConnection></scm>
     <properties>
         <maven.compiler.release>27</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenium.version>4.55.0</selenium.version>
         <testng.version>7.12.0</testng.version>
+        <mockito.version>5.25.0</mockito.version>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
     <dependencies>
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>5.25.0</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -32,6 +39,15 @@
     </dependencies>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.6.2</version>
+                <executions><execution><id>enforce-toolchain</id><goals><goal>enforce</goal></goals><configuration><rules>
+                    <requireJavaVersion><version>[27,)</version></requireJavaVersion>
+                    <requireMavenVersion><version>[3.10.3,)</version></requireMavenVersion>
+                </rules></configuration></execution></executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

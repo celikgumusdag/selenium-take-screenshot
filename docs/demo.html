@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1c">
+  <title>Capture the web — Selenium Screenshot</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d1c;--panel:#111a30;--muted:#9ba9c4;--text:#f4f7ff;--cyan:#62e6dc;--violet:#9a8cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 12%,#25366a 0,transparent 34%),radial-gradient(ellipse at 8% 85%,#123b4c 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:1450px;margin:auto;padding:52px 72px 64px}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:14px;align-items:center;font-weight:750;letter-spacing:.02em}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#091221;font-size:23px;font-weight:900}.tag{border:1px solid #33425f;border-radius:999px;padding:8px 14px;color:#c1cce0;font-size:13px}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:64px;align-items:center;padding:90px 0 70px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.hero h1{font-size:clamp(54px,6.2vw,88px);line-height:.99;letter-spacing:-.065em;margin:20px 0 24px;max-width:700px}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a69bff);background-clip:text;color:transparent}.lead{color:#b4c0d8;font-size:19px;max-width:590px}.actions{display:flex;gap:14px;align-items:center;margin-top:34px}.button{background:linear-gradient(100deg,var(--cyan),#a69bff);color:#071322;padding:14px 21px;border-radius:10px;font-weight:850;font-size:14px}.sub{color:#9ba9c4;font-size:13px}
+    .window{background:#0d1528;border:1px solid #344565;border-radius:19px;padding:15px;box-shadow:0 30px 90px #0008;transform:rotate(1.2deg)}.windowbar{display:flex;align-items:center;gap:7px;padding:2px 4px 15px;color:#91a1bf;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}.address{margin-left:12px;background:#17233c;border-radius:7px;padding:5px 12px;flex:1}.preview{background:linear-gradient(145deg,#172e4b,#17203b 55%,#25224b);border-radius:11px;padding:27px;min-height:330px;overflow:hidden;position:relative}.preview:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#62e6dc22;right:-60px;top:-85px;filter:blur(2px)}.preview small{color:var(--cyan);font-weight:800;letter-spacing:.15em}.preview h2{font-size:38px;line-height:1.05;max-width:330px;letter-spacing:-.04em;margin:16px 0}.preview p{color:#b6c8df;max-width:310px;font-size:14px}.code{margin-top:24px;border:1px solid #506486;border-radius:8px;background:#0a1224;padding:12px;color:#a8f3e7;font:12px ui-monospace,monospace}.stats{display:flex;gap:28px;margin-top:26px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:#9eacc6}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid #273957;background:#101a2dcb;border-radius:14px;padding:24px}.icon{font-size:24px}.feature h3{margin:13px 0 7px;font-size:17px}.feature p{margin:0;color:#9eacc6;font-size:14px}.footer{border-top:1px solid #25334e;margin-top:54px;padding-top:22px;display:flex;justify-content:space-between;color:#8493af;font-size:12px}
+    @media(max-width:900px){.wrap{padding:30px 24px}.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.features{grid-template-columns:1fr}.hero h1{font-size:58px}.window{transform:none}.footer{gap:15px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav"><div class="brand"><div class="mark">⌁</div><span>SELENIUM / SCREENSHOT</span></div><div class="tag">JAVA 27 · SELENIUM 4</div></nav>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A tiny tool with a clear mission</div>
+        <h1>Capture the web.<br><span>Keep the moment.</span></h1>
+        <p class="lead">A clean, scriptable screenshot runner powered by Java, Selenium and headless Chrome. One command turns a URL into a PNG.</p>
+        <div class="actions"><div class="button">ONE COMMAND. ONE SCREENSHOT.</div><div class="sub">Open source · MIT licensed</div></div>
+        <div class="stats"><div class="stat"><strong>1920px</strong><span>CAPTURE WIDTH</span></div><div class="stat"><strong>PNG</strong><span>OUTPUT FORMAT</span></div><div class="stat"><strong>100%</strong><span>LINE COVERAGE GATE</span></div></div>
+      </div>
+      <div class="window">
+        <div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="address">localhost / capture-preview</div>↗</div>
+        <div class="preview"><small>SCREENSHOT PIPELINE</small><h2>From URL to image in seconds.</h2><p>Headless Chrome does the browsing. Selenium handles the automation. Your workflow gets a portable PNG.</p><div class="code">$ mvn exec:java -Dexec.args="https://example.com page.png"<br>✓ Screenshot saved to page.png</div></div>
+      </div>
+    </section>
+    <section class="features">
+      <article class="feature"><div class="icon">⚡</div><h3>Zero driver setup</h3><p>Selenium Manager resolves the browser driver so there is no manually managed driver binary.</p></article>
+      <article class="feature"><div class="icon">⌘</div><h3>CLI first</h3><p>Pass a URL and output path from your terminal, scripts or continuous integration jobs.</p></article>
+      <article class="feature"><div class="icon">✓</div><h3>Built to be checked</h3><p>Automated tests, a strict JaCoCo line-coverage gate and a real Chrome capture in CI.</p></article>
+    </section>
+    <footer class="footer"><span>SELENIUM TAKE SCREENSHOT</span><span>JAVA · SELENIUM · MAVEN · OPEN SOURCE</span><span>CAPTURE CLEAN. SHIP CONFIDENTLY.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+name: Test and capture
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Verify and capture
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+
+      - name: Set up Maven
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: '3.10.3'
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Verify build and coverage
+        run: mvn -B clean verify
+
+      - name: Start screenshot demo page
+        run: |
+          python3 -m http.server 8765 --directory docs >/tmp/screenshot-demo.log 2>&1 &
+          echo $! > /tmp/screenshot-demo.pid
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8765/demo.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/screenshot-demo.log
+          exit 1
+
+      - name: Capture the real browser screenshot
+        run: mvn -B exec:java -Dexec.args="http://127.0.0.1:8765/demo.html docs/images/screenshot.png"
+
+      - name: Publish screenshot to the repository
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images/screenshot.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: refresh generated screenshot"
+            git push
+          fi
+
+      - name: Upload screenshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot
+          path: docs/images/screenshot.png
+          if-no-files-found: error
+          retention-days: 30

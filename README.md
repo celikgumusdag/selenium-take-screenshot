@@ -37,12 +37,12 @@ The [Test and capture workflow](https://github.com/celikgumusdag/selenium-take-s
 
 ## Local development
 
-Install Java 17+, Maven 3.8+ and Chrome. The first run may need internet access to resolve dependencies and the driver.
+Install Java 27, Maven 3.10.3 and Chrome. The first run may need internet access to resolve dependencies and the driver.
 
 ```bash
 git clone https://github.com/celikgumusdag/selenium-take-screenshot.git
 cd selenium-take-screenshot
-mvn clean test
+mvn clean verify
 mvn exec:java
 ```
 
@@ -65,13 +65,13 @@ Existing files are overwritten. This captures the viewport, not the full scrolla
 
 | Command | What it does |
 | :--- | :--- |
-| `mvn clean test` | Run argument validation tests without Chrome |
+| `mvn clean test` | Run tests and enforce 100% line coverage without Chrome |
 | `mvn exec:java` | Capture the default page |
 | `mvn exec:java -Dexec.args="URL OUTPUT"` | Capture a custom page |
 
 ## Architecture
 
-The CLI validates the URL, starts headless Chrome, writes the screenshot and closes the browser in a `finally` block. TestNG covers invalid arguments; CI also runs a real capture.
+The CLI validates the URL, starts headless Chrome, writes the screenshot and closes the browser in a `finally` block. TestNG and Mockito cover parsing, capture and browser cleanup. JaCoCo enforces 100% line coverage at `verify`; CI also runs a real capture.
 
 ```text
 src/
@@ -83,7 +83,7 @@ icons/           # Project logo
 
 ## Versions
 
-See [version notes](VERSIONS.md) and [contributors](CONTRIBUTORS.md).
+See [version notes](VERSIONS.md), [contributors](CONTRIBUTORS.md) and [contribution guidelines](CONTRIBUTING.md).
 
 ## License
 

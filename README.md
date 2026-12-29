@@ -1,76 +1,87 @@
-# selenium-take-screenshot
+<div align="center">
 
-Description
-------------
-Simple implementation of taking screenshot of given page by using Selenium with Java.
+# Selenium Take Screenshot
 
-About
-------------
-This example project helps you understand Selenium with Java, TestNG, ChromeDriver and Apache Maven.
+Capture web pages from the command line with Java and Selenium.
 
-You can find more information in this webpage: http://www.seleniumhq.org
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Selenium](https://img.shields.io/badge/Selenium-4-green)
+![Maven](https://img.shields.io/badge/Maven-build-red)
 
-Usage
-------------
-For compile this example you need to Java Complier (such as IntelliJ IDEA, NetBeans, Eclipse)
+</div>
 
-After you download the project you need to run this file with in TestNG Suite:
+## Overview
 
-```
-selenium-take-screenshot\src\test\java\TakeScreenshot.java
-```
+A small, cross-platform screenshot utility powered by headless Chrome. Supply a URL and an output path to save a PNG without opening a browser window.
 
-After total tests run, you will find screenshot in this directory:
+## Features
 
-```
-selenium-take-screenshot\tmp\screenshot.png
-```
+- Headless Chrome with Selenium Manager driver resolution
+- Configurable HTTP(S) URL and output path
+- Automatic output directory creation
+- Browser cleanup even when capture fails
+- TestNG validation tests
 
-You can change the given page with change:
-```java
- driver.get("http://www.google.com/");
-```
+## Requirements
 
+- Java 17+
+- Maven 3.8+
+- Google Chrome installed
+- Internet access for the target page and initial driver resolution
 
-Maven Dependencies
-------------
+## Quick start
 
-##### What is Maven?
-
-Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-
-This project use selenium and testng dependencies in pom.xml:
-
-```xml
-    <dependencies>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>LATEST</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <version>LATEST</version>
-        </dependency>
-    </dependencies>
+```bash
+git clone https://github.com/celikgumusdag/selenium-take-screenshot.git
+cd selenium-take-screenshot
+mvn test
+mvn exec:java
 ```
 
-##### Selenium
-Selenium is a set of different software tools each with a different approach to supporting browser automation. These tools are highly flexible, allowing many options for locating and manipulating elements within a browser, and one of its key features is the support for automating multiple browser platforms.
+The default capture is saved to `tmp/screenshot.png`.
 
-##### TestNG
-TestNG is a testing framework designed to simplify a broad range of testing needs, from unit testing (testing a class in isolation of the others) to integration testing (testing entire systems made of several classes, several packages and even several external frameworks, such as application servers).
+### Custom capture
 
-Help
-------------
-If you got any questions don't hesitate to contact with me: [celikgumusdag@gmail.com](mailto:celikgumusdag@gmail.com)
+```bash
+mvn exec:java -Dexec.args="https://example.com screenshots/example.png"
+```
 
-License
-------------
-This repository is open source software provided under the Apache License 2.0. 
+| Argument | Default |
+| --- | --- |
+| URL | `https://www.google.com/` |
+| Output path | `tmp/screenshot.png` |
 
-This documentation and other similar content use the Creative Commons Attribution 3.0 Unported license. 
+The output is a viewport screenshot, not a full-page capture. Existing output files are overwritten.
 
-Most libraries and tools in the ecosystem are also open source, but they may use different licenses.
+## Project structure
+
+```text
+src/
+  main/java/com/celikgumusdag/screenshot/ScreenshotCli.java
+  test/java/ScreenshotCliTest.java
+pom.xml
+```
+
+## Development
+
+```bash
+mvn clean test
+```
+
+Unit tests validate CLI arguments without launching Chrome. Run the CLI separately to verify a real browser capture.
+
+## Technology
+
+- Java 17
+- Selenium WebDriver
+- TestNG
+- Apache Maven
+
+## License
+
+See the repository's license information.
+
+---
+
+<div align="center">Made by <a href="https://github.com/celikgumusdag">Çelik Gümüşdağ</a></div>
